@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareBook - Doctor Appointment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>CareBook</h1>
+    <nav>
+      <a href="index.html">Doctors</a>
+      <a href="appointments.html">My Appointments</a>
+      <a href="auth.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Book your doctor appointment easily</h2>
+      <p>Choose a doctor, select a time, and book in minutes.</p>
+    </section>
+    
+    <section id="doctors" class="doctors-section">
+      <h2>Available Doctors</h2>
+      <div class="filter-bar">
+  <input
+    type="text"
+    id="doctorSearch"
+    placeholder="Search doctor or specialization"
+  />
+
+  <select id="specializationFilter">
+    <option value="">All Specializations</option>
+    <option value="Cardiologist">Cardiologist</option>
+    <option value="Dermatologist">Dermatologist</option>
+    <option value="Pediatrician">Pediatrician</option>
+  </select>
+</div>
+      <p id="status">Loading doctors...</p>
+      <div id="doctorList" class="doctor-list"></div>
+    </section>
+  </main>
+  <section class="booking-section" id="bookingSection">
+  <h2>Book Appointment</h2>
+  <p id="selectedDoctorText">Please select a doctor from above.</p>
+
+  <form id="bookingForm">
+    <input type="hidden" id="doctorId" />
+
+    <label for="patientName">Patient Name</label>
+    <input type="text" id="patientName" placeholder="Enter patient name" required />
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter phone number" required />
+
+    <label for="date">Appointment Date</label>
+    <input type="date" id="date" required />
+
+    <label for="timeSlot">Time Slot</label>
+    <select id="timeSlot" required>
+      <option value="">Select time slot</option>
+      <option value="10:00 AM">10:00 AM</option>
+      <option value="11:00 AM">11:00 AM</option>
+      <option value="12:00 PM">12:00 PM</option>
+      <option value="02:00 PM">02:00 PM</option>
+      <option value="03:00 PM">03:00 PM</option>
+      <option value="04:00 PM">04:00 PM</option>
+    </select>
+
+    <label for="reason">Reason for Visit</label>
+    <textarea id="reason" placeholder="Example: Fever, checkup, pain"></textarea>
+
+    <button type="submit">Confirm Booking</button>
+    <p id="bookingMessage"></p>
+  </form>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
