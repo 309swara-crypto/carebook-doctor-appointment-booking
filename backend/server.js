@@ -5,11 +5,12 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-
+const path = require("path");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "../frontend")));
 
 const doctorSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -63,7 +64,7 @@ async function seedDoctors() {
 }
 
 app.get("/", (req, res) => {
-  res.json({ message: "Doctor Appointment API is running" });
+  res.sendFile(path.join(__dirname, "../frontend/auth.html"));
 });
 
 app.get("/api/doctors", async (req, res) => {

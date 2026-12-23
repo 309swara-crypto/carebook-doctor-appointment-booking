@@ -1,5 +1,7 @@
-const API_BASE_URL = "http://localhost:5000/api";
-
+const API_BASE_URL =
+  window.location.port === "5500"
+    ? "http://localhost:5000/api"
+    : "/api";
 const statusText = document.getElementById("status");
 const doctorList = document.getElementById("doctorList");
 const bookingForm = document.getElementById("bookingForm");
